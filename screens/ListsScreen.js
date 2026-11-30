@@ -1,8 +1,9 @@
 import { View, Text, StyleSheet, TouchableOpacity, ScrollView, Modal, TextInput } from 'react-native';
 import { useState } from 'react';
 import Ionicons from '@expo/vector-icons/Ionicons';
+import * as Progress from 'react-native-progress';
 
-export function ListsScreen({ navigation, lists, onAddList}) {
+export function ListsScreen({ navigation, lists, onAddList, tasks}) {
   const [modalVisible, setModalVisible] = useState(false);
   const [listName, setListName] = useState('');
   const [listColor, setListColor] = useState('blue');
@@ -38,7 +39,27 @@ export function ListsScreen({ navigation, lists, onAddList}) {
         </TouchableOpacity>
       </View>
 
-      {lists.map((list) => (
+      {lists.map((list) => {
+
+        // Get all tasks that belong to this list
+        const listTasks = tasks.filter(
+          task => task.list === list.name
+        );
+
+        // Get completed tasks in this list
+        const completedTasks = listTasks.filter(
+          task => task.completed == true
+        );
+
+        // Calculate percent completed
+        const progressPercent =
+          listTasks.length === 0
+            ? 0
+            : Math.round(
+                completedTasks.length / listTasks.length * 100
+              );
+
+        return (
         <TouchableOpacity
           key={list.id}
           style={styles.listRow}
@@ -48,13 +69,41 @@ export function ListsScreen({ navigation, lists, onAddList}) {
             })
           }
         >
+          {/* List name and color */}
           <View style={styles.listNameContainer}>
-            <Ionicons name="ellipse" size={22} color={list.color} style={styles.listIcon}/>
-            <Text style={styles.listName}>{list.name}</Text>
+            <Ionicons 
+              name="ellipse" 
+              size={22} 
+              color={list.color} 
+              style={styles.listIcon}
+            />
+            <Text style={styles.listName}>
+              {list.name}
+            </Text>
           </View>
-          <Ionicons name="chevron-forward-outline" size={22} color='black'/>
+
+          {/* Progress */}
+          <Progress.Circle
+            progress={progressPercent / 100}
+            size={50}
+            thickness={5}
+            color={list.color}
+            unfilledColor="#dddddd"
+            borderWidth={0}
+            showsText={true}
+            formatText={() => progressPercent + '%'}
+            textStyle={styles.progressText}
+          />
+
+          {/* Arrow */}
+          <Ionicons 
+            name="chevron-forward-outline" 
+            size={22} 
+            color='black'
+          />
         </TouchableOpacity>
-      ))}
+        );
+      })}
 
       <TouchableOpacity style={styles.listRow}>
         <View style={styles.listNameContainer}>
@@ -181,6 +230,11 @@ const styles = StyleSheet.create({
   listName: {
     fontSize: 16,
     flex: 1,
+  },
+
+  progressText: {
+    fontSize: 12,
+    fontWeight: 'bold',
   },
 
   arrowContainer: {

@@ -104,6 +104,7 @@ export default function App() {
               route={props.route}
               lists={lists} // pass lists array
               onAddList={addList} // pass func to add list
+              tasks={tasks} // pass tasks array
             />
           )}
         </Stack.Screen>
