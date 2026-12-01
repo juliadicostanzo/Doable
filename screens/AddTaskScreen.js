@@ -78,7 +78,7 @@ export function AddTaskScreen({ onAddTask, lists }) {
 
   return (
     <ScrollView style={commonStyles.pageContainer}>
-      <Text style={styles.pageTitle}>Add Task</Text>
+      <Text style={commonStyles.pageTitle}>Add Task</Text>
 
       {/* Task Name - Text Box */}
       <Text style={styles.inputBoxLabel}>Task name</Text>
@@ -228,12 +228,6 @@ export function AddTaskScreen({ onAddTask, lists }) {
 }
 
 const styles = StyleSheet.create({
-
-  pageTitle: {
-    fontSize: 34,
-    textAlign: 'center',
-    fontWeight: 'bold',
-  },
 
   inputBoxLabel: {
     fontSize: 16,

@@ -31,7 +31,7 @@ export function ListsScreen({ navigation, lists, onAddList, tasks}) {
     <ScrollView style={commonStyles.pageContainer}>
       
       <View style={styles.headerContainer}>
-        <Text style={styles.pageTitle}>Lists</Text>
+        <Text style={commonStyles.pageTitle}>Lists</Text>
 
         <TouchableOpacity style={styles.addListButton} 
           onPress={() => setModalVisible(true)}
@@ -185,13 +185,6 @@ export function ListsScreen({ navigation, lists, onAddList, tasks}) {
   );
 }
 const styles = StyleSheet.create({
-
-  pageTitle: {
-    fontSize: 34,
-    textAlign: 'center',
-    fontWeight: 'bold',
-    marginBottom: 15,
-  },
 
   listRow: {
     flexDirection: 'row',

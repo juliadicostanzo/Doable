@@ -102,7 +102,7 @@ export function ListDetailScreen({ route, navigation, tasks, onToggleTaskComplet
       </TouchableOpacity>
 
       {/* List Title */}
-      <Text style={styles.pageTitle}>{list.name}</Text>
+      <Text style={commonStyles.pageTitle}>{list.name}</Text>
 
       {/* Progress Section */}
       <View style={styles.progressContainer}>
@@ -231,14 +231,6 @@ export function ListDetailScreen({ route, navigation, tasks, onToggleTaskComplet
 }
 const styles = StyleSheet.create({
   // Page Container
-
-  pageTitle: {
-    fontSize: 34,
-    textAlign: 'center',
-    fontWeight: 'bold',
-    marginBottom: 15,
-  },
-
    backButton: {
     flexDirection: 'row',
     alignItems: 'center',

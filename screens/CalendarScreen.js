@@ -91,7 +91,7 @@ export function CalendarScreen({tasks, lists, onToggleTaskComplete}) {
     <ScrollView style={commonStyles.pageContainer}>
     
       {/* Page Title */}
-      <Text style={styles.pageTitle}>Calendar</Text>
+      <Text style={commonStyles.pageTitle}>Calendar</Text>
 
       {/* Calendar */}
       <Calendar
@@ -129,13 +129,6 @@ export function CalendarScreen({tasks, lists, onToggleTaskComplete}) {
 }
 
 const styles = StyleSheet.create({
-  
-  pageTitle: {
-    fontSize: 34,
-    textAlign: 'center',
-    fontWeight: 'bold',
-    marginBottom: 15,
-  },
 
   selectedDateText: {
     fontSize: 20,

@@ -98,7 +98,7 @@ export function AllTasksScreen({ tasks, lists, onToggleTaskComplete, onDeleteTas
 
   return (
     <ScrollView style={commonStyles.pageContainer}>
-      <Text style={styles.pageTitle}>All Tasks</Text>
+      <Text style={commonStyles.pageTitle}>All Tasks</Text>
 
       {/* No incomplete tasks */}
       {!hasUncompletedTasks && (
@@ -178,13 +178,6 @@ export function AllTasksScreen({ tasks, lists, onToggleTaskComplete, onDeleteTas
   );
 }
 const styles = StyleSheet.create({
-
-  pageTitle: {
-    fontSize: 34,
-    textAlign: 'center',
-    fontWeight: 'bold',
-    marginBottom: 15,
-  },
 
   noTasksContainer: {
     alignItems: 'center',
