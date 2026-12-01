@@ -1,4 +1,4 @@
-import { View, Text, StyleSheet, TouchableOpacity, ScrollView, Modal, TextInput } from 'react-native';
+import { View, Text, StyleSheet, TouchableOpacity, ScrollView, Modal, TextInput, Alert } from 'react-native';
 import { useState } from 'react';
 import Ionicons from '@expo/vector-icons/Ionicons';
 import * as Progress from 'react-native-progress';
@@ -11,7 +11,7 @@ export function ListsScreen({ navigation, lists, onAddList, tasks}) {
   
   const saveList = () => {
     if (listName === '' || listColor === ''){
-      Alert.alert('Error', 'Please enter a task name and list.');
+      Alert.alert('Error', 'Please enter a list name and color.');
         return;
     }
 
