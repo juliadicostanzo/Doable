@@ -2,6 +2,7 @@ import { View, Text, StyleSheet, TouchableOpacity, ScrollView, Modal, TextInput,
 import Ionicons from '@expo/vector-icons/Ionicons';
 import { useState } from 'react';
 import { TaskSection } from '../components/TaskSection.js'; 
+import { commonStyles } from '../styles/commonStyles.js';
 
 export function ListDetailScreen({ route, navigation, tasks, onToggleTaskComplete, onAddTask, onDeleteTask}) {
   const { list } = route.params;
@@ -282,38 +283,6 @@ const styles = StyleSheet.create({
     borderRadius: 12,
     padding: 12,
     marginBottom: 25,
-  },
-
-  taskRow: {
-    flexDirection: 'row',
-    alignItems: 'center',
-  },
-
-  completeButton: {
-    marginRight: 10,
-  },
-
-  taskTitle: {
-    fontSize: 16,
-    flex: 1, // takes up remaining space
-  },
-
-  taskRight: {
-    alignItems: 'flex-end',
-  },
-
-  taskDate: {
-    fontSize: 14,
-  },
-
-  taskTime: {
-    fontSize: 14,
-    marginTop: 2,
-  },
-
-  arrow: {
-    fontSize: 26,
-    marginLeft: 8,
   },
 
   completedHeader: {
