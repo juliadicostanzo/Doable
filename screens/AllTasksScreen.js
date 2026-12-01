@@ -1,6 +1,7 @@
 import { View, Text, StyleSheet, ScrollView, TouchableOpacity } from 'react-native';
 import { TaskSection } from '../components/TaskSection.js'; 
 import { useState } from 'react';
+import { commonStyles } from '../styles/commonStyles.js';
 
 export function AllTasksScreen({ tasks, lists, onToggleTaskComplete, onDeleteTask }) {
   
@@ -96,7 +97,7 @@ export function AllTasksScreen({ tasks, lists, onToggleTaskComplete, onDeleteTas
     const [showCompleted, setShowCompleted] = useState(true);
 
   return (
-    <ScrollView style={styles.pageContainer}>
+    <ScrollView style={commonStyles.pageContainer}>
       <Text style={styles.pageTitle}>All Tasks</Text>
 
       {/* No incomplete tasks */}
@@ -177,11 +178,6 @@ export function AllTasksScreen({ tasks, lists, onToggleTaskComplete, onDeleteTas
   );
 }
 const styles = StyleSheet.create({
-  pageContainer: {
-    backgroundColor: 'white',
-    paddingHorizontal: 20, //everything on page is 20 pixels from horizontal edge
-    paddingTop: 60,
-  },
 
   pageTitle: {
     fontSize: 34,

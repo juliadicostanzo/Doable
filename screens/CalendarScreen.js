@@ -2,6 +2,7 @@ import { ScrollView, View, Text, StyleSheet } from 'react-native';
 import { useState } from 'react';
 import { Calendar } from 'react-native-calendars';
 import { TaskSection } from '../components/TaskSection.js'; 
+import { commonStyles } from '../styles/commonStyles.js';
 
 export function CalendarScreen({tasks, lists, onToggleTaskComplete}) {
   // Today's date
@@ -87,7 +88,7 @@ export function CalendarScreen({tasks, lists, onToggleTaskComplete}) {
 
 
   return (
-    <ScrollView style={styles.pageContainer}>
+    <ScrollView style={commonStyles.pageContainer}>
     
       {/* Page Title */}
       <Text style={styles.pageTitle}>Calendar</Text>
@@ -128,11 +129,7 @@ export function CalendarScreen({tasks, lists, onToggleTaskComplete}) {
 }
 
 const styles = StyleSheet.create({
-  pageContainer: {
-    backgroundColor: 'white',
-    paddingHorizontal: 20, //everything on page is 20 pixels from horizontal edge
-    paddingTop: 60,
-  },
+  
   pageTitle: {
     fontSize: 34,
     textAlign: 'center',

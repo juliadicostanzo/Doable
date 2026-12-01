@@ -2,6 +2,7 @@ import { View, Text, StyleSheet, TouchableOpacity, ScrollView, Modal, TextInput 
 import { useState } from 'react';
 import Ionicons from '@expo/vector-icons/Ionicons';
 import * as Progress from 'react-native-progress';
+import { commonStyles } from '../styles/commonStyles';
 
 export function ListsScreen({ navigation, lists, onAddList, tasks}) {
   const [modalVisible, setModalVisible] = useState(false);
@@ -27,7 +28,7 @@ export function ListsScreen({ navigation, lists, onAddList, tasks}) {
   };
   
   return (
-    <ScrollView style={styles.pageContainer}>
+    <ScrollView style={commonStyles.pageContainer}>
       
       <View style={styles.headerContainer}>
         <Text style={styles.pageTitle}>Lists</Text>
@@ -184,12 +185,7 @@ export function ListsScreen({ navigation, lists, onAddList, tasks}) {
   );
 }
 const styles = StyleSheet.create({
-  pageContainer: {
-    backgroundColor: 'white',
-    paddingHorizontal: 20, //everything on page is 20 pixels from horizontal edge
-    paddingTop: 60,
-    paddingBottom: 40,
-  },
+
   pageTitle: {
     fontSize: 34,
     textAlign: 'center',

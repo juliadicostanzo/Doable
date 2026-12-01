@@ -93,7 +93,7 @@ export function ListDetailScreen({ route, navigation, tasks, onToggleTaskComplet
   const completedTaskPercent = allTasksCount === 0 ? '0%' : listCompletedTasks.length/allTasksCount * 100 + '%';
   
   return (
-    <ScrollView style={styles.pageContainer}>
+    <ScrollView style={commonStyles.pageContainer}>
       
       {/* Back Button */}
       <TouchableOpacity style={styles.backButton} onPress={() => navigation.goBack()}>
@@ -231,12 +231,6 @@ export function ListDetailScreen({ route, navigation, tasks, onToggleTaskComplet
 }
 const styles = StyleSheet.create({
   // Page Container
-  pageContainer: {
-    backgroundColor: 'white',
-    paddingHorizontal: 20, // everything on page is 20 pixels from horizontal edge
-    paddingTop: 60,
-    paddingBottom: 40,
-  },
 
   pageTitle: {
     fontSize: 34,

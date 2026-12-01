@@ -6,6 +6,7 @@ import { Nunito_800ExtraBold } from '@expo-google-fonts/nunito';
 //import { DancingScript_500Medium } from '@expo-google-fonts/dancing-script';
 import { Satisfy_400Regular } from '@expo-google-fonts/satisfy';
 import { PatrickHand_400Regular } from '@expo-google-fonts/patrick-hand';
+import { commonStyles } from '../styles/commonStyles.js';
 
 export function HomeScreen({ navigation, tasks, lists, onToggleTaskComplete, onDeleteTask }) {
 
@@ -78,7 +79,7 @@ export function HomeScreen({ navigation, tasks, lists, onToggleTaskComplete, onD
   const completedTaskPercent = allTasksCount === 0 ? '0%' : todayCompletedTasks.length / allTasksCount * 100 + '%';
       
   return (
-    <ScrollView style={styles.pageContainer}>
+    <ScrollView style={commonStyles.pageContainer}>
       
       {/* Logo */}
       <View style={styles.logoContainer}>
@@ -140,11 +141,6 @@ export function HomeScreen({ navigation, tasks, lists, onToggleTaskComplete, onD
 }
 
 const styles = StyleSheet.create({
-  pageContainer: {
-    backgroundColor: 'white',
-    paddingHorizontal: 20, //everything on page is 20 pixels from horizontal edge
-    paddingTop: 60,
-  },
 
   // Logo
   logoContainer: {

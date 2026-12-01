@@ -4,7 +4,7 @@ import { Dropdown } from 'react-native-element-dropdown';
 import Ionicons from '@expo/vector-icons/Ionicons';
 import DateTimePicker from '@react-native-community/datetimepicker';
 import { Calendar } from 'react-native-calendars';
-
+import { commonStyles } from '../styles/commonStyles'
 export function AddTaskScreen({ onAddTask, lists }) {
 
   const [title, setTitle] = useState('');
@@ -77,7 +77,7 @@ export function AddTaskScreen({ onAddTask, lists }) {
   };
 
   return (
-    <ScrollView style={styles.pageContainer}>
+    <ScrollView style={commonStyles.pageContainer}>
       <Text style={styles.pageTitle}>Add Task</Text>
 
       {/* Task Name - Text Box */}
@@ -228,11 +228,6 @@ export function AddTaskScreen({ onAddTask, lists }) {
 }
 
 const styles = StyleSheet.create({
-  pageContainer: {
-    backgroundColor: 'white',
-    paddingHorizontal: 20, //everything on page is 20 pixels from horizontal edge
-    paddingTop: 60,
-  },
 
   pageTitle: {
     fontSize: 34,
