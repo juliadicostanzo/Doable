@@ -7,7 +7,7 @@ import { Nunito_800ExtraBold } from '@expo-google-fonts/nunito';
 import { Satisfy_400Regular } from '@expo-google-fonts/satisfy';
 import { PatrickHand_400Regular } from '@expo-google-fonts/patrick-hand';
 
-export function HomeScreen({ navigation, tasks, lists, onToggleTaskComplete }) {
+export function HomeScreen({ navigation, tasks, lists, onToggleTaskComplete, onDeleteTask }) {
 
   const [fontsLoaded] = useFonts({
     Nunito_800ExtraBold,
@@ -126,6 +126,7 @@ export function HomeScreen({ navigation, tasks, lists, onToggleTaskComplete }) {
             lists={lists}
             showDueDate={false}
             onToggleTaskComplete={onToggleTaskComplete}
+            onDeleteTask={onDeleteTask}
           />
         )}
         {/* Task Section End */}

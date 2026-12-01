@@ -12,6 +12,8 @@ import { AllTasksScreen } from './screens/AllTasksScreen.js';
 import { ListsScreen } from './screens/ListsScreen.js';
 import { ListDetailScreen } from './screens/ListDetailScreen.js';
 
+import { GestureHandlerRootView } from 'react-native-gesture-handler';
+
 const Tab = createBottomTabNavigator();
 const Stack = createNativeStackNavigator();
 
@@ -43,19 +45,12 @@ export default function App() {
 
   const [nextListId, setNextListId] = useState(4);
 
-  // Hardcoded DefaultLists
-  const [defaultLists, setDefaultLists] = useState([
-    { id: "1", name: "Archived"},
-    { id: "2", name: "Deleted Lists"},
-    { id: "3", name: "Deleted Tasks"}
-  ]);
-
   // Function to addTask
   const addTask = (newTask) => { // newTask = task object from addTaskScreen.js
     const taskToAdd = { // Creates final version of task 
       id: String(nextId), // Convert the nextId to a string
       ...newTask, // Copies all other properties from newTask into taskToAdd
-      completed: false
+      completed: false,
     };
     setTasks([...tasks, taskToAdd]); // Updates tasks array
     setNextId(nextId + 1); // Increases ID counter
@@ -82,17 +77,23 @@ export default function App() {
     );
   };
 
+  // Function to delete a task
+  const deleteTask = (taskId) => {
+    setTasks(
+      tasks.filter(task => task.id !== taskId)
+    );
+  };
+
   // Function to edit a List (not used yet)
   const editList = (listId, updatedName, updatedColor) => {
-  setLists( // Updates lists array
-    lists.map((list) => // Loop through all lists 
-      list.id === listId // Check if the list id matches the listId passed in
-        ? { ...list, name: updatedName, color: updatedColor } // If it matches, updates list object with new name and color
-        : list // If it doesn't match, return thetlisr object unchanged
-    )
-  );
-};
-
+    setLists( // Updates lists array
+      lists.map((list) => // Loop through all lists 
+        list.id === listId // Check if the list id matches the listId passed in
+          ? { ...list, name: updatedName, color: updatedColor } // If it matches, updates list object with new name and color
+          : list // If it doesn't match, return thetlisr object unchanged
+      )
+    );
+  };
 
   function ListsNavigator() {
     return (
@@ -113,9 +114,10 @@ export default function App() {
             <ListDetailScreen
               navigation={props.navigation}
               route={props.route}
-              tasks={tasks} // pass tasks array
+              tasks={tasks} // passtasks array
               onToggleTaskComplete={toggleTaskCompleted} // pass func to toggle task completed/uncompleted
               onAddTask={addTask} // pass func to add task
+              onDeleteTask={deleteTask}
               // onEditList={editList} // pass func to edit list
             />
           )}
@@ -125,6 +127,7 @@ export default function App() {
   }
 
   return (
+    <GestureHandlerRootView style={{ flex: 1 }}>
     <NavigationContainer>
       <Tab.Navigator
         screenOptions={({ route }) => ({
@@ -165,6 +168,7 @@ export default function App() {
               tasks={tasks} 
               lists={lists}
               onToggleTaskComplete={toggleTaskCompleted}
+              onDeleteTask={deleteTask}
             />
           )}
         </Tab.Screen>
@@ -175,6 +179,7 @@ export default function App() {
               tasks={tasks}
               lists={lists}
               onToggleTaskComplete={toggleTaskCompleted}
+              onDeleteTask={deleteTask}
             />
           )}
         </Tab.Screen>
@@ -195,6 +200,7 @@ export default function App() {
               tasks={tasks} 
               lists={lists}
               onToggleTaskComplete={toggleTaskCompleted}
+              onDeleteTask={deleteTask}
             />
           )}
         </Tab.Screen>
@@ -204,5 +210,6 @@ export default function App() {
         /> 
       </Tab.Navigator>
     </NavigationContainer>
+    </GestureHandlerRootView>
   );
 }

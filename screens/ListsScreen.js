@@ -125,15 +125,6 @@ export function ListsScreen({ navigation, lists, onAddList, tasks}) {
         </View>
       </TouchableOpacity>
 
-      <TouchableOpacity style={styles.listRow}>
-        <View>
-          <Text style={styles.listName}>Deleted Tasks</Text>
-        </View>
-        <View style={styles.arrowContainer}>
-          <Ionicons name="chevron-forward-outline" size={22} color='black'/>
-        </View>
-      </TouchableOpacity>
-
       <Modal
         transparent={true}
         visible={modalVisible}

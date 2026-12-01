@@ -3,7 +3,7 @@ import Ionicons from '@expo/vector-icons/Ionicons';
 import { useState } from 'react';
 import { TaskSection } from '../components/TaskSection.js'; 
 
-export function ListDetailScreen({ route, navigation, tasks, onToggleTaskComplete, onAddTask}) {
+export function ListDetailScreen({ route, navigation, tasks, onToggleTaskComplete, onAddTask, onDeleteTask}) {
   const { list } = route.params;
   
   // add task 
@@ -136,6 +136,7 @@ export function ListDetailScreen({ route, navigation, tasks, onToggleTaskComplet
           color={list.color}
           showList={false}
           onToggleTaskComplete={onToggleTaskComplete}
+          onDeleteTask={onDeleteTask}
         />
       )}
     
@@ -161,19 +162,11 @@ export function ListDetailScreen({ route, navigation, tasks, onToggleTaskComplet
             color={list.color}
             showList={false}
             onToggleTaskComplete={onToggleTaskComplete}
+            onDeleteTask={onDeleteTask}
           />
         )}
       </>
       )}
-
-      <TouchableOpacity style={styles.deletedList}>
-        <Text style={styles.deletedText}>Deleted Tasks</Text>
-        <Ionicons
-          name="chevron-forward-outline"
-          size={22}
-          color="black"
-        />
-      </TouchableOpacity>
 
       {/* Add task modal */}
       <Modal
@@ -335,28 +328,6 @@ const styles = StyleSheet.create({
     marginBottom: 10,
     //fontWeight: 'bold',
     marginRight: 10,
-  },
-
-  divider: {
-    height: 1,
-    backgroundColor: '#dddddd',
-    marginVertical: 10,
-  },
-
-  deletedList: {
-    flexDirection: 'row',
-    justifyContent: 'space-between',
-    alignItems: 'center',
-    marginTop: 5,
-    padding: 15,
-    borderWidth: 1,
-    borderColor: '#cccccc',
-    borderRadius: 10,
-    marginBottom: 40,
-  },
-
-  deletedText: {
-    fontSize: 16,
   },
 
   noTasksText: {

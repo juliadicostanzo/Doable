@@ -2,7 +2,7 @@ import { View, Text, StyleSheet, ScrollView, TouchableOpacity } from 'react-nati
 import { TaskSection } from '../components/TaskSection.js'; 
 import { useState } from 'react';
 
-export function AllTasksScreen({ tasks, lists, onToggleTaskComplete }) {
+export function AllTasksScreen({ tasks, lists, onToggleTaskComplete, onDeleteTask }) {
   
   // Today's date
   const currentDate = new Date();
@@ -113,6 +113,7 @@ export function AllTasksScreen({ tasks, lists, onToggleTaskComplete }) {
           tasks={overDueTasks}
           lists={lists}
           onToggleTaskComplete={onToggleTaskComplete}
+          onDeleteTask={onDeleteTask}
         />
       )}
 
@@ -123,6 +124,7 @@ export function AllTasksScreen({ tasks, lists, onToggleTaskComplete }) {
           tasks={tasksDueToday}
           lists={lists}
           onToggleTaskComplete={onToggleTaskComplete}
+          onDeleteTask={onDeleteTask}
         />
       )}
 
@@ -133,6 +135,7 @@ export function AllTasksScreen({ tasks, lists, onToggleTaskComplete }) {
           tasks={tasksDueThisWeek}
           lists={lists}
           onToggleTaskComplete={onToggleTaskComplete}
+          onDeleteTask={onDeleteTask}
         />
       )}
 
@@ -143,6 +146,7 @@ export function AllTasksScreen({ tasks, lists, onToggleTaskComplete }) {
           tasks={tasksDueAfterThisWeek}
           lists={lists}
           onToggleTaskComplete={onToggleTaskComplete}
+          onDeleteTask={onDeleteTask}
         />
       )}
 
@@ -164,6 +168,7 @@ export function AllTasksScreen({ tasks, lists, onToggleTaskComplete }) {
               tasks={compeletedTasksByDate}
               lists={lists}
               onToggleTaskComplete={onToggleTaskComplete}
+              onDeleteTask={onDeleteTask}
             />
           )}
         </>

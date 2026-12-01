@@ -1,7 +1,7 @@
 import { View, Text, StyleSheet } from 'react-native';
 import { Task } from './Task.js';
 
-export function TaskSection({ title, tasks, lists, color, showList=true, showDueDate=true, onToggleTaskComplete }) {
+export function TaskSection({ title, tasks, lists, color, showList=true, showDueDate=true, onToggleTaskComplete, onDeleteTask }) {
 
   return (
     <>
@@ -24,9 +24,10 @@ export function TaskSection({ title, tasks, lists, color, showList=true, showDue
                 <Task
                   task={task}
                   color={taskColor}
-                  onPress={() => onToggleTaskComplete(task.id)}
                   showList={showList}
                   showDueDate={showDueDate}
+                  onPress={() => onToggleTaskComplete(task.id)}
+                  onDelete={() => onDeleteTask(task.id)}
                 />
 
                 {index < tasks.length - 1 && (
