@@ -1,6 +1,5 @@
 import { View, Text, StyleSheet, ScrollView, TouchableOpacity } from 'react-native';
 import { TaskSection } from '../components/TaskSection.js'; 
-import { Task } from '../components/Task.js'; 
 import { useState } from 'react';
 
 export function AllTasksScreen({ tasks, lists, onToggleTaskComplete }) {

@@ -2,7 +2,6 @@ import { View, Text, StyleSheet, TouchableOpacity, ScrollView, Modal, TextInput,
 import Ionicons from '@expo/vector-icons/Ionicons';
 import { useState } from 'react';
 import { TaskSection } from '../components/TaskSection.js'; 
-import { ListTask } from '../components/ListTask.js'; 
 
 export function ListDetailScreen({ route, navigation, tasks, onToggleTaskComplete, onAddTask}) {
   const { list } = route.params;

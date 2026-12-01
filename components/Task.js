@@ -22,6 +22,7 @@ export function Task({ task, color, onPress, showDueDate=true, showList=true}) {
       <View style={styles.taskRight}>
         {showDueDate && (<Text style={styles.taskDate}>{task.dueDate}</Text>)}
         <Text style={styles.taskTime}>{task.time}</Text>
+        {/* <Text style={styles.arrow}>›</Text> */}
       </View>
 
     </TouchableOpacity>
@@ -65,5 +66,8 @@ const styles = StyleSheet.create({
     marginRight: 10,
   },
 
-
+  arrow: {
+    fontSize: 28,
+    marginLeft: 15,
+  }
 });
