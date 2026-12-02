@@ -4,8 +4,12 @@ import { useState } from 'react';
 import { TaskSection } from '../components/TaskSection.js'; 
 import { commonStyles } from '../styles/commonStyles.js';
 
-export function ListDetailScreen({ route, navigation, tasks, onToggleTaskComplete, onAddTask, onDeleteTask}) {
+export function ListDetailScreen({ route, navigation, tasks, lists, onToggleTaskComplete, onAddTask, onDeleteTask, onEditList}) {
   const { list } = route.params;
+
+  const currentList = lists.find(
+    item => item.id === list.id
+  );
   
   // add task 
   const [taskName, setTaskName] = useState('');
@@ -77,13 +81,13 @@ export function ListDetailScreen({ route, navigation, tasks, onToggleTaskComplet
       setModalVisible(false);
     };
 
-  const listTasks = tasks.filter(task => task.list === list.name && task.completed == false).sort((a, b) => {
+  const listTasks = tasks.filter(task => task.list === currentList.name && task.completed == false).sort((a, b) => {
     return (
       convertToDateTime(a.dueDate, a.time) -
       convertToDateTime(b.dueDate, b.time)
     );
   });
-  const listCompletedTasks = tasks.filter(task => task.list === list.name && task.completed).sort((a, b) => {
+  const listCompletedTasks = tasks.filter(task => task.list === currentList.name && task.completed).sort((a, b) => {
     return (
       convertToDateTime(a.dueDate, a.time) -
       convertToDateTime(b.dueDate, b.time)
@@ -92,6 +96,27 @@ export function ListDetailScreen({ route, navigation, tasks, onToggleTaskComplet
   const allTasksCount = listTasks.length + listCompletedTasks.length;
   const completedTaskPercent = allTasksCount === 0 ? '0%' : listCompletedTasks.length/allTasksCount * 100 + '%';
   
+  // edit list modal
+  const [editListModalVisible, setEditListModalVisible] = useState(false);
+
+  // edit list values
+  const [editedListName, setEditedListName] = useState(currentList.name);
+  const [editedListColor, setEditedListColor] = useState(currentList.color);
+
+  const saveListEdits = () => {
+    if (editedListName.trim() === '') {
+      Alert.alert('Error', 'Please enter a list name.');
+      return;
+    }
+    onEditList(
+      currentList.id,
+      currentList.name,
+      editedListName,
+      editedListColor
+    );
+    setEditListModalVisible(false);
+  };
+
   return (
     <ScrollView style={commonStyles.pageContainer}>
       
@@ -102,7 +127,27 @@ export function ListDetailScreen({ route, navigation, tasks, onToggleTaskComplet
       </TouchableOpacity>
 
       {/* List Title */}
-      <Text style={commonStyles.pageTitle}>{list.name}</Text>
+      <View style={styles.titleContainer}>
+
+        <Text style={commonStyles.pageTitle}>
+          {currentList.name}
+        </Text>
+
+        <TouchableOpacity
+          onPress={() => {
+            setEditedListName(currentList.name);
+            setEditedListColor(currentList.color);
+            setEditListModalVisible(true);
+          }}
+        >
+          <Ionicons
+            name="pencil-outline"
+            size={22}
+            color={currentList.color}
+          />
+        </TouchableOpacity>
+
+      </View>
 
       {/* Progress Section */}
       <View style={styles.progressContainer}>
@@ -134,7 +179,7 @@ export function ListDetailScreen({ route, navigation, tasks, onToggleTaskComplet
       ) : (
         <TaskSection
           tasks={listTasks}
-          color={list.color}
+          color={currentList.color}
           showList={false}
           onToggleTaskComplete={onToggleTaskComplete}
           onDeleteTask={onDeleteTask}
@@ -160,7 +205,7 @@ export function ListDetailScreen({ route, navigation, tasks, onToggleTaskComplet
         {showCompleted && (
           <TaskSection
             tasks={listCompletedTasks}
-            color={list.color}
+            color={currentList.color}
             showList={false}
             onToggleTaskComplete={onToggleTaskComplete}
             onDeleteTask={onDeleteTask}
@@ -219,6 +264,66 @@ export function ListDetailScreen({ route, navigation, tasks, onToggleTaskComplet
               >
                 <Text style={styles.saveButtonText}>Save</Text>
               </TouchableOpacity>
+            </View>
+
+          </View>
+        </View>
+      </Modal>
+
+      {/* Edit List Modal */}
+      <Modal
+        transparent={true}
+        visible={editListModalVisible}
+        animationType="fade"
+        onRequestClose={() => setEditListModalVisible(false)}
+      >
+        <View style={styles.modalBackground}>
+          <View style={styles.modalBox}>
+
+            <Text style={styles.modalTitle}>Edit List</Text>
+            <Text style={styles.inputLabel}>List Name</Text>
+
+            <TextInput
+              style={styles.inputBox}
+              value={editedListName}
+              onChangeText={setEditedListName}
+            />
+
+            <Text style={styles.inputLabel}> List Color</Text>
+
+            <View style={styles.colorInputRow}>
+              <View
+                style={[
+                  styles.colorPreview,
+                  { backgroundColor: editedListColor }
+                ]}
+              />
+
+              <TextInput
+                style={styles.colorInput}
+                value={editedListColor.toLowerCase()}
+                onChangeText={setEditedListColor}
+              />
+            </View>
+
+            <View style={styles.modalButtons}>
+
+              <TouchableOpacity style={styles.cancelButton}
+                onPress={() => setEditListModalVisible(false)}
+              >
+                <Text>Cancel</Text>
+              </TouchableOpacity>
+
+              <TouchableOpacity
+                style={[
+                  styles.saveButton,
+                  { backgroundColor: editedListColor }
+                ]}
+                onPress={saveListEdits}
+              >
+                <Text style={styles.saveButtonText}>Save</Text>
+              </TouchableOpacity>
+
             </View>
 
           </View>
@@ -353,4 +458,32 @@ const styles = StyleSheet.create({
     fontWeight: 'bold',
   },
 
+  titleContainer: {
+    flexDirection: 'row',
+    justifyContent: 'center',
+    alignItems: 'center',
+    gap: 10,
+  },
+
+  colorInputRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
+  },
+
+  colorPreview: {
+    width: 40,
+    height: 40,
+    borderRadius: 20,
+    borderWidth: 1,
+    borderColor: '#cccccc',
+    marginRight: 10,
+  },
+
+  colorInput: {
+    flex: 1,
+    borderWidth: 1,
+    borderColor: '#cccccc',
+    borderRadius: 10,
+    padding: 12,
+  },
 });

@@ -129,6 +129,7 @@ export function ListsScreen({ navigation, lists, onAddList, tasks}) {
       <Modal
         transparent={true}
         visible={modalVisible}
+        animationType="fade"
         onRequestClose={() => setModalVisible(false)}
       >
         <View style={styles.modalBackground}>

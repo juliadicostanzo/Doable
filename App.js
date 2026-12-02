@@ -85,12 +85,21 @@ export default function App() {
   };
 
   // Function to edit a List (not used yet)
-  const editList = (listId, updatedName, updatedColor) => {
-    setLists( // Updates lists array
-      lists.map((list) => // Loop through all lists 
-        list.id === listId // Check if the list id matches the listId passed in
-          ? { ...list, name: updatedName, color: updatedColor } // If it matches, updates list object with new name and color
-          : list // If it doesn't match, return thetlisr object unchanged
+  const editList = (listId, oldName, updatedName, updatedColor) => {
+    // Update the list itself
+    setLists(
+      lists.map((list) =>
+        list.id === listId
+          ? { ...list, name: updatedName, color: updatedColor }
+          : list
+      )
+    );
+    // Update tasks that belonged to the old list name
+    setTasks(
+      tasks.map((task) =>
+        task.list === oldName
+          ? { ...task, list: updatedName }
+          : task
       )
     );
   };
@@ -115,10 +124,11 @@ export default function App() {
               navigation={props.navigation}
               route={props.route}
               tasks={tasks} // passtasks array
+              lists={lists}
               onToggleTaskComplete={toggleTaskCompleted} // pass func to toggle task completed/uncompleted
               onAddTask={addTask} // pass func to add task
               onDeleteTask={deleteTask}
-              // onEditList={editList} // pass func to edit list
+              onEditList={editList} // pass func to edit list
             />
           )}
         </Stack.Screen>
