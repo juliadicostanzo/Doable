@@ -4,9 +4,11 @@ import { useState } from 'react';
 import { TaskSection } from '../components/TaskSection.js'; 
 import { commonStyles } from '../styles/commonStyles.js';
 import { AddTaskModal } from '../components/AddTaskModal.js';
+import { ListOptionsModal } from '../components/ListOptionsModal.js';
+import { DeleteListModal } from '../components/DeleteListModal.js';
 import { EditListModal } from '../components/EditListModal.js';
 
-export function ListDetailScreen({ route, navigation, tasks, lists, onToggleTaskComplete, onAddTask, onDeleteTask, onEditList}) {
+export function ListDetailScreen({ route, navigation, tasks, lists, onToggleTaskComplete, onAddTask, onDeleteTask, onEditList, onDeleteList}) {
   const { list } = route.params;
 
   const currentList = lists.find(
@@ -98,6 +100,12 @@ export function ListDetailScreen({ route, navigation, tasks, lists, onToggleTask
   const allTasksCount = listTasks.length + listCompletedTasks.length;
   const completedTaskPercent = allTasksCount === 0 ? '0%' : listCompletedTasks.length/allTasksCount * 100 + '%';
   
+  // list options modal
+  const [listOptionsVisible, setListOptionsVisible] = useState(false);
+
+  // delete list modal
+  const [deleteListModalVisible, setDeleteListModalVisible] = useState(false);
+
   // edit list modal
   const [editListModalVisible, setEditListModalVisible] = useState(false);
 
@@ -126,34 +134,29 @@ export function ListDetailScreen({ route, navigation, tasks, lists, onToggleTask
   return (
     <ScrollView style={commonStyles.pageContainer}>
       
+      <View style={styles.listHeader}>
       {/* Back Button */}
       <TouchableOpacity style={styles.backButton} onPress={() => navigation.goBack()}>
-        <Ionicons name="arrow-back" size={24} color="black" />
-        <Text> Back </Text>
+        <Ionicons 
+          name="arrow-back" 
+          size={24} 
+          color="black" />
       </TouchableOpacity>
-
-      {/* List Title */}
-      <View style={styles.titleContainer}>
-
-        <Text style={commonStyles.pageTitle}>
-          {currentList.name}
-        </Text>
-
-        <TouchableOpacity
-          onPress={() => {
-            setEditedListName(currentList.name);
-            setEditedListColor(currentList.color);
-            setEditListModalVisible(true);
-          }}
-        >
-          <Ionicons
-            name="pencil-outline"
-            size={22}
-            color={currentList.color}
-          />
-        </TouchableOpacity>
-
-      </View>
+      
+      {/* List Name */}
+      <Text style={commonStyles.pageTitle}>
+        {currentList.name}
+      </Text>
+      
+      {/* Menu button */}
+      <TouchableOpacity style={styles.menuButton} onPress={() => setListOptionsVisible(true)}>
+        <Ionicons
+          name="ellipsis-horizontal"
+          size={26}
+          color="black"
+        />
+      </TouchableOpacity>
+    </View>
 
       {/* Progress Section */}
       <View style={styles.progressContainer}>
@@ -245,6 +248,43 @@ export function ListDetailScreen({ route, navigation, tasks, lists, onToggleTask
         onSave={saveListEdits}
       />
 
+      <ListOptionsModal
+        visible={listOptionsVisible}
+        onClose={() => setListOptionsVisible(false)}
+        color={currentList.color}
+        onEdit={() => {
+          setListOptionsVisible(false);
+          setEditedListName(currentList.name);
+          setEditedListColor(currentList.color);
+          setEditListModalVisible(true);
+        }}
+        onDelete={() => {
+          setListOptionsVisible(false);
+          setDeleteListModalVisible(true);
+        }}
+      />
+
+      <DeleteListModal
+        visible={deleteListModalVisible}
+        onClose={() => setDeleteListModalVisible(false)}
+        listName={currentList.name}
+        color={currentList.color}
+
+        onDelete={() => {
+
+          onDeleteList(
+            currentList.id,
+            currentList.name
+          );
+
+          setDeleteListModalVisible(false);
+
+          navigation.goBack();
+        }}
+      />
+
+
+
     </ScrollView>
 
   );
@@ -322,6 +362,23 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
     alignItems: 'center',
     gap: 10,
+  },
+
+  listHeader: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+  },
+
+  backButton: {
+    width: 40,
+    paddingBottom: 10,
+  },
+
+  menuButton: {
+    width: 40,
+    alignItems: 'flex-end',
+    paddingBottom: 10,
   },
 
 });

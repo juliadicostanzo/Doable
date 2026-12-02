@@ -112,26 +112,6 @@ export function ListsScreen({ navigation, lists, onAddList, tasks}) {
         );
       })}
 
-      <TouchableOpacity style={styles.listRow}>
-        <View style={styles.listNameContainer}>
-          <Ionicons name="archive-outline" size={22} color='black' style={styles.listIcon}/>
-          <Text style={styles.listName}>Archived Lists</Text>
-        </View>
-        <View style={styles.arrowContainer}>
-          <Ionicons name="chevron-forward-outline" size={22} color='black' />
-        </View>
-      </TouchableOpacity>
-
-      <TouchableOpacity style={styles.listRow}>
-        <View style={styles.listNameContainer}>
-          <Ionicons name="trash-outline" size={22} color='black' style={styles.listIcon}/>
-          <Text style={styles.listName}>Deleted Lists</Text>
-        </View>
-        <View style={styles.arrowContainer}>
-          <Ionicons name="chevron-forward-outline" size={22} color='black'/>
-        </View>
-      </TouchableOpacity>
-
       <AddListModal
         visible={modalVisible}
         onClose={() => setModalVisible(false)}

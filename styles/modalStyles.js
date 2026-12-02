@@ -78,4 +78,44 @@ export const modalStyles = StyleSheet.create({
     borderRadius: 10,
     padding: 12,
   },
+  
+  optionButton: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    width: '100%',
+    borderWidth: 1,
+    borderColor: '#cccccc',
+    borderRadius: 10,
+    paddingVertical: 14,
+    paddingHorizontal: 15,
+    marginBottom: 8,
+  },
+
+  optionText: {
+    fontSize: 16,
+    marginLeft: 10,
+    color: 'black',
+    fontWeight: '500',
+  },
+
+  deleteOptionText: {
+    fontSize: 16,
+    marginLeft: 10,
+    color: '#f1251e',
+    fontWeight: '500',
+  },
+
+  cancelOptionButton: {
+    alignSelf: 'center',
+    borderRadius: 10,
+    paddingVertical: 9,
+    paddingHorizontal: 18,
+    marginTop: 5,
+  },
+
+  cancelOptionText: {
+    fontSize: 16,
+    color: 'white',
+    fontWeight: 'bold',
+  },
 })

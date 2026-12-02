@@ -104,6 +104,18 @@ export default function App() {
     );
   };
 
+  // Function to delete a list
+  const deleteList = (listId, listName) => {
+    // Remove list
+    setLists(
+      lists.filter(list => list.id !== listId)
+    );
+    // Remove all tasks that belong to list
+    setTasks(
+      tasks.filter(task => task.list !== listName)
+    );
+  };
+
   function ListsNavigator() {
     return (
       <Stack.Navigator>
@@ -129,6 +141,7 @@ export default function App() {
               onAddTask={addTask} // pass func to add task
               onDeleteTask={deleteTask}
               onEditList={editList} // pass func to edit list
+              onDeleteList={deleteList}
             />
           )}
         </Stack.Screen>
