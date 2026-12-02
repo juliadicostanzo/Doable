@@ -1,8 +1,10 @@
-import { View, Text, StyleSheet, TouchableOpacity, ScrollView, Modal, TextInput, Alert } from 'react-native';
+import { View, Text, StyleSheet, TouchableOpacity, ScrollView, Alert } from 'react-native';
 import Ionicons from '@expo/vector-icons/Ionicons';
 import { useState } from 'react';
 import { TaskSection } from '../components/TaskSection.js'; 
 import { commonStyles } from '../styles/commonStyles.js';
+import { AddTaskModal } from '../components/AddTaskModal.js';
+import { EditListModal } from '../components/EditListModal.js';
 
 export function ListDetailScreen({ route, navigation, tasks, lists, onToggleTaskComplete, onAddTask, onDeleteTask, onEditList}) {
   const { list } = route.params;
@@ -66,7 +68,7 @@ export function ListDetailScreen({ route, navigation, tasks, lists, onToggleTask
 
       const newTask = {
         title: taskName,
-        list: list.name,
+        list: currentList.name,
         dueDate: taskDate,
         time: taskTime,
         location: '',
@@ -108,11 +110,15 @@ export function ListDetailScreen({ route, navigation, tasks, lists, onToggleTask
       Alert.alert('Error', 'Please enter a list name.');
       return;
     }
+    if (editedListColor.trim() === '') {
+      Alert.alert('Error', 'Please enter a list color.');
+      return;
+    }
     onEditList(
       currentList.id,
       currentList.name,
-      editedListName,
-      editedListColor
+      editedListName.trim(),
+      editedListColor.trim().toLowerCase()
     );
     setEditListModalVisible(false);
   };
@@ -154,7 +160,7 @@ export function ListDetailScreen({ route, navigation, tasks, lists, onToggleTask
         <Text style={styles.sectionTitle}>Progress</Text>
 
         <View style={styles.progressBarBackground}>
-          <View style={{backgroundColor: list.color, height: '100%', width: completedTaskPercent}} />
+          <View style={{backgroundColor: currentList.color, height: '100%', width: completedTaskPercent}} />
         </View>
 
         <Text style={styles.progressText}> {listCompletedTasks.length} of {allTasksCount} tasks complete </Text>
@@ -168,7 +174,7 @@ export function ListDetailScreen({ route, navigation, tasks, lists, onToggleTask
         <TouchableOpacity style={styles.addListButton} 
             onPress={() => setModalVisible(true)}
           >
-            <Ionicons name="add-circle" size={38} color={list.color}/>
+            <Ionicons name="add-circle" size={38} color={currentList.color}/>
           </TouchableOpacity>
       </View>
 
@@ -196,7 +202,7 @@ export function ListDetailScreen({ route, navigation, tasks, lists, onToggleTask
           
           {/* toggle Show and Hide completed tasks */}
           <TouchableOpacity onPress={() => setShowCompleted(!showCompleted)}>
-            <Text style={[styles.hideText, {color: list.color}]}>
+            <Text style={[styles.hideText, {color: currentList.color}]}>
               {showCompleted ? 'Hide' : 'Show'}
             </Text>
           </TouchableOpacity>
@@ -215,120 +221,29 @@ export function ListDetailScreen({ route, navigation, tasks, lists, onToggleTask
       )}
 
       {/* Add task modal */}
-      <Modal
-        transparent={true}
+      <AddTaskModal
         visible={modalVisible}
-        animationType="fade"
-        onRequestClose={() => setModalVisible(false)}
-      >
-        <View style={styles.modalBackground}>
-          <View style={styles.modalBox}>
-
-            <Text style={styles.modalTitle}>Add Task</Text>
-
-            <Text style={styles.inputLabel}>Task Name</Text>
-            <TextInput
-              style={styles.inputBox}
-              placeholder="Enter task name"
-              value={taskName}
-              onChangeText={setTaskName}
-            />
-
-            <Text style={styles.inputLabel}>Due Date</Text>
-            <TextInput
-              style={styles.inputBox}
-              placeholder="MM/DD/YY"
-              value={taskDate}
-              onChangeText={setTaskDate}
-            />
-
-            <Text style={styles.inputLabel}>Time</Text>
-            <TextInput
-              style={styles.inputBox}
-              placeholder="3:30 PM"
-              value={taskTime}
-              onChangeText={setTaskTime}
-            />
-
-            <View style={styles.modalButtons}>
-              <TouchableOpacity
-                style={styles.cancelButton}
-                onPress={() => setModalVisible(false)}
-              >
-                <Text>Cancel</Text>
-              </TouchableOpacity>
-
-              <TouchableOpacity
-                style={[styles.saveButton, { backgroundColor: list.color }]}
-                onPress={saveTask}
-              >
-                <Text style={styles.saveButtonText}>Save</Text>
-              </TouchableOpacity>
-            </View>
-
-          </View>
-        </View>
-      </Modal>
+        onClose={() => setModalVisible(false)}
+        taskName={taskName}
+        setTaskName={setTaskName}
+        taskDate={taskDate}
+        setTaskDate={setTaskDate}
+        taskTime={taskTime}
+        setTaskTime={setTaskTime}
+        onSave={saveTask}
+        color={currentList.color}
+      />
 
       {/* Edit List Modal */}
-      <Modal
-        transparent={true}
+      <EditListModal
         visible={editListModalVisible}
-        animationType="fade"
-        onRequestClose={() => setEditListModalVisible(false)}
-      >
-        <View style={styles.modalBackground}>
-          <View style={styles.modalBox}>
-
-            <Text style={styles.modalTitle}>Edit List</Text>
-            <Text style={styles.inputLabel}>List Name</Text>
-
-            <TextInput
-              style={styles.inputBox}
-              value={editedListName}
-              onChangeText={setEditedListName}
-            />
-
-            <Text style={styles.inputLabel}> List Color</Text>
-
-            <View style={styles.colorInputRow}>
-              <View
-                style={[
-                  styles.colorPreview,
-                  { backgroundColor: editedListColor }
-                ]}
-              />
-
-              <TextInput
-                style={styles.colorInput}
-                value={editedListColor.toLowerCase()}
-                onChangeText={setEditedListColor}
-              />
-            </View>
-
-            <View style={styles.modalButtons}>
-
-              <TouchableOpacity style={styles.cancelButton}
-                onPress={() => setEditListModalVisible(false)}
-              >
-                <Text>Cancel</Text>
-              </TouchableOpacity>
-
-              <TouchableOpacity
-                style={[
-                  styles.saveButton,
-                  { backgroundColor: editedListColor }
-                ]}
-                onPress={saveListEdits}
-              >
-                <Text style={styles.saveButtonText}>Save</Text>
-              </TouchableOpacity>
-
-            </View>
-
-          </View>
-        </View>
-      </Modal>
+        onClose={() => setEditListModalVisible(false)}
+        editedListName={editedListName}
+        setEditedListName={setEditedListName}
+        editedListColor={editedListColor}
+        setEditedListColor={setEditedListColor}
+        onSave={saveListEdits}
+      />
 
     </ScrollView>
 
@@ -402,62 +317,6 @@ const styles = StyleSheet.create({
     alignItems: 'center',
   },
 
-  modalBackground: {
-    flex: 1,
-    backgroundColor: 'rgba(0, 0, 0, 0.4)',
-    justifyContent: 'center',
-    alignItems: 'center',
-  },
-
-  modalBox: {
-    width: '85%',
-    backgroundColor: 'white',
-    borderRadius: 15,
-    padding: 20,
-  },
-
-  modalTitle: {
-    fontSize: 24,
-    fontWeight: 'bold',
-    textAlign: 'center',
-    marginBottom: 15,
-  },
-
-  inputLabel: {
-    fontSize: 16,
-    fontWeight: 'bold',
-    marginTop: 10,
-    marginBottom: 5,
-  },
-
-  inputBox: {
-    borderWidth: 1,
-    borderColor: '#cccccc',
-    borderRadius: 10,
-    padding: 12,
-  },
-
-  modalButtons: {
-    flexDirection: 'row',
-    justifyContent: 'flex-end',
-    marginTop: 20,
-  },
-
-  cancelButton: {
-    padding: 12,
-    marginRight: 10,
-  },
-
-  saveButton: {
-    padding: 12,
-    borderRadius: 8,
-  },
-
-  saveButtonText: {
-    color: 'white',
-    fontWeight: 'bold',
-  },
-
   titleContainer: {
     flexDirection: 'row',
     justifyContent: 'center',
@@ -465,25 +324,4 @@ const styles = StyleSheet.create({
     gap: 10,
   },
 
-  colorInputRow: {
-    flexDirection: 'row',
-    alignItems: 'center',
-  },
-
-  colorPreview: {
-    width: 40,
-    height: 40,
-    borderRadius: 20,
-    borderWidth: 1,
-    borderColor: '#cccccc',
-    marginRight: 10,
-  },
-
-  colorInput: {
-    flex: 1,
-    borderWidth: 1,
-    borderColor: '#cccccc',
-    borderRadius: 10,
-    padding: 12,
-  },
 });
