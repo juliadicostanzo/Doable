@@ -3,6 +3,7 @@ import { useState } from 'react';
 import Ionicons from '@expo/vector-icons/Ionicons';
 import * as Progress from 'react-native-progress';
 import { commonStyles } from '../styles/commonStyles';
+import { AddListModal } from '../components/AddListModal';
 
 export function ListsScreen({ navigation, lists, onAddList, tasks}) {
   const [modalVisible, setModalVisible] = useState(false);
@@ -10,14 +11,19 @@ export function ListsScreen({ navigation, lists, onAddList, tasks}) {
   const [listColor, setListColor] = useState('blue');
   
   const saveList = () => {
-    if (listName === '' || listColor === ''){
-      Alert.alert('Error', 'Please enter a list name and color.');
-        return;
+    if (listName.trim() === '') {
+      Alert.alert('Error', 'Please enter a list name.');
+      return;
+    }
+
+    if (listColor.trim() === '') {
+      Alert.alert('Error', 'Please enter a list color.');
+      return;
     }
 
     const newList = {
-      name: listName,
-      color: listColor
+      name: listName.trim(),
+      color: listColor.trim().toLowerCase()
     };
 
     onAddList(newList);
@@ -126,61 +132,15 @@ export function ListsScreen({ navigation, lists, onAddList, tasks}) {
         </View>
       </TouchableOpacity>
 
-      <Modal
-        transparent={true}
+      <AddListModal
         visible={modalVisible}
-        animationType="fade"
-        onRequestClose={() => setModalVisible(false)}
-      >
-        <View style={styles.modalBackground}>
-          <View style={styles.modalBox}>
-            
-            <Text style={styles.modalTitle}>Add List</Text>
-            <Text style={styles.inputLabel}>List Name</Text>
-            
-            <TextInput
-              style={styles.inputBox}
-              placeholder="Enter list name"
-              value={listName}
-              onChangeText={setListName}
-            />
-            <Text style={styles.inputLabel}>List Color</Text>
-
-            <View style={styles.colorInputRow}>
-              <View
-                style={[
-                  styles.colorPreview,
-                  { backgroundColor: listColor }
-                ]}
-              />
-
-              <TextInput
-                style={styles.colorInput}
-                placeholder="blue"
-                value={listColor.toLowerCase()}
-                onChangeText={setListColor}
-              />
-            </View>
-            
-            <View style={styles.modalButtons}>
-
-              <TouchableOpacity style={styles.cancelButton}
-                onPress={() => setModalVisible(false)}
-              >
-                <Text>Cancel</Text>
-              </TouchableOpacity>
-
-              <TouchableOpacity style={styles.saveButton}
-                onPress={saveList}
-              >
-                <Text style={styles.saveButtonText}>Save</Text>
-              </TouchableOpacity>
-
-            </View>
-
-          </View>
-        </View>
-      </Modal>
+        onClose={() => setModalVisible(false)}
+        listName={listName}
+        setListName={setListName}
+        listColor={listColor}
+        setListColor={setListColor}
+        onSave={saveList}
+      />
 
     </ScrollView>
   );
