@@ -162,9 +162,7 @@ const styles = StyleSheet.create({
   },
 
   dateText: {
-    fontSize: 26,
-    fontFamily: 'Satisfy_400Regular',
-    //fontFamily: 'PatrickHand_400Regular',
+    fontSize: 22,
   },
 
   // Today's Progress, To Do's
