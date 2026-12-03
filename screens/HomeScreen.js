@@ -145,24 +145,27 @@ const styles = StyleSheet.create({
   // Logo
   logoContainer: {
     alignItems: 'center',
-    marginBottom: 15,   
+    marginBottom: 20,   
+    marginTop: 10,
   },
 
   logo: {
-    fontSize: 55,
+    fontSize: 50,
     //fontFamily: 'sacramento',
     fontFamily: 'Nunito_800ExtraBold',
     //fontWeight: 'bold',
     color: '#2d68e9',
+    letterSpacing: -2,
   },
 
   // Date
   dateContainer: {
-    marginBottom: 10,   
+    marginBottom: 15,   
   },
 
   dateText: {
     fontSize: 22,
+    color: '#1e293b',
   },
 
   // Today's Progress, To Do's

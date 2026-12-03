@@ -73,7 +73,7 @@ export function AllTasksScreen({ tasks, lists, onToggleTaskComplete, onDeleteTas
   // Tasks due by the end of the week
   const tasksDueThisWeek = tasksByDate.filter((task) => {
     const taskDate = convertToDateTime(task.dueDate, task.time);
-    return taskDate >= currentDate && taskDate <= endOfWeek;
+    return task.dueDate !== todayDueDate && taskDate >= currentDate && taskDate <= endOfWeek;
   });
   
   // After end of this week date
