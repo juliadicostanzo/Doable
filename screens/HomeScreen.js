@@ -1,24 +1,9 @@
 import { ScrollView, Text, View, StyleSheet, TouchableOpacity, Image} from 'react-native';
 import { TaskSection } from '../components/TaskSection.js';
 import Ionicons from '@expo/vector-icons/Ionicons';
-import { useFonts } from 'expo-font';
-import { Nunito_800ExtraBold } from '@expo-google-fonts/nunito';
-//import { DancingScript_500Medium } from '@expo-google-fonts/dancing-script';
-import { Satisfy_400Regular } from '@expo-google-fonts/satisfy';
-import { PatrickHand_400Regular } from '@expo-google-fonts/patrick-hand';
 import { commonStyles } from '../styles/commonStyles.js';
 
 export function HomeScreen({ navigation, tasks, lists, onToggleTaskComplete, onDeleteTask }) {
-
-  const [fontsLoaded] = useFonts({
-    Nunito_800ExtraBold,
-    Satisfy_400Regular,
-    PatrickHand_400Regular,
-  });
-
-  if (!fontsLoaded) {
-    return null;
-  }
 
   const currentDate = new Date();
 
