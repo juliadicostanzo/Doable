@@ -4,7 +4,7 @@ import { Calendar } from 'react-native-calendars';
 import { TaskSection } from '../components/TaskSection.js'; 
 import { commonStyles } from '../styles/commonStyles.js';
 
-export function CalendarScreen({tasks, lists, onToggleTaskComplete}) {
+export function CalendarScreen({tasks, lists, onToggleTaskComplete, onDeleteTask}) {
   // Today's date
   const currentDate = new Date();
 
@@ -76,8 +76,19 @@ export function CalendarScreen({tasks, lists, onToggleTaskComplete}) {
   };
 
   // filter tasks for only the selected date and sort them by time
+  // Incomplete tasks for the selected date
   const selectedDateTasks = tasks
-    .filter(task => task.dueDate === selectedTaskDate)
+    .filter(task => task.dueDate === selectedTaskDate && task.completed == false)
+    .sort((a, b) => {
+      return (
+        convertToDateTime(a.dueDate, a.time) -
+        convertToDateTime(b.dueDate, b.time)
+      );
+    });
+
+  // Completed tasks for the selected date
+  const selectedDateCompletedTasks = tasks
+    .filter(task => task.dueDate === selectedTaskDate && task.completed == true)
     .sort((a, b) => {
       return (
         convertToDateTime(a.dueDate, a.time) -
@@ -108,19 +119,45 @@ export function CalendarScreen({tasks, lists, onToggleTaskComplete}) {
         }}
       />
 
-      {/* Tasks for Selected Date */}
+      {/*Selected Date 
       <Text style={styles.selectedDateText}>{selectedDateString}</Text>
-      
+      */}
+        {/* To Do Tasks */}
+        <Text style={styles.sectionTitle}>To Do</Text>
+
         {selectedDateTasks.length === 0 ? (
           <View style={styles.taskContainer}>
-            <Text style={styles.noTasksText}> No tasks due </Text>
+            <Text style={styles.noTasksText}>
+              {selectedDateCompletedTasks.length > 0
+                ? 'All done for the day!'
+                : 'No tasks due!'}
+            </Text>
           </View>
         ) : (
           <TaskSection
             tasks={selectedDateTasks}
             lists={lists}
+            showDueDate={false}
             onToggleTaskComplete={onToggleTaskComplete}
+            onDeleteTask={onDeleteTask}
           />
+        )}
+
+        {/* Completed Tasks */}
+        {selectedDateCompletedTasks.length > 0 && (
+          <>
+            <Text style={styles.sectionTitle}>
+              Completed
+            </Text>
+
+            <TaskSection
+              tasks={selectedDateCompletedTasks}
+              lists={lists}
+              showDueDate={false}
+              onToggleTaskComplete={onToggleTaskComplete}
+              onDeleteTask={onDeleteTask}
+            />
+          </>
         )}
       
       
@@ -134,6 +171,12 @@ const styles = StyleSheet.create({
     fontSize: 20,
     fontWeight: 'bold',
     marginTop: 20,
+    marginBottom: 10,
+  },
+  
+  sectionTitle: {
+    fontSize: 20,
+    fontWeight: 'bold',
     marginBottom: 10,
   },
 
