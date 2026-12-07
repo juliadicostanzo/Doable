@@ -96,6 +96,53 @@ export function CalendarScreen({tasks, lists, onToggleTaskComplete, onDeleteTask
       );
     });
 
+  // Create colored dots for tasks on the calendar
+  const markedDates = {};
+
+  tasks.forEach(task => {
+
+    // Only display dots for incomplete tasks
+    if (task.completed == false) {
+
+      // Convert M/D/YY to YYYY-MM-DD
+      const [month, day, year] = task.dueDate.split('/');
+
+      const calendarDate =
+        '20' + year + '-' +
+        month.padStart(2, '0') + '-' +
+        day.padStart(2, '0');
+
+      // Find the list that the task belongs to
+      const taskList = lists.find(
+        list => list.name === task.list
+      );
+
+      // Get the list color
+      const taskColor = taskList ? taskList.color : '#2d68e9';
+
+      // If the date does not exist yet, create it
+      if (!markedDates[calendarDate]) {
+        markedDates[calendarDate] = {
+          dots: []
+        };
+      }
+
+      // Add a dot for the task
+      markedDates[calendarDate].dots.push({
+        key: task.id,
+        color: taskColor,
+        selectedDotColor: taskColor //completed: task.completed
+      });
+    }
+  });
+
+  // Highlight the selected date while keeping its dots
+  markedDates[selectedDate] = {
+    ...markedDates[selectedDate],
+    selected: true,
+    selectedColor: 'rgba(45, 105, 233, 0.25)',
+    selectedTextColor: '#2d68e9',
+  };
 
 
   return (
@@ -106,17 +153,9 @@ export function CalendarScreen({tasks, lists, onToggleTaskComplete, onDeleteTask
 
       {/* Calendar */}
       <Calendar
-        onDayPress={(day) => {
-          setSelectedDate(day.dateString);
-        }}
-
-        // Highlights selected date
-        markedDates={{
-          [selectedDate]: {
-            selected: true,
-            selectedColor: '#2d68e9',
-          }
-        }}
+        onDayPress={(day) => setSelectedDate(day.dateString)}
+        markingType="multi-dot"
+        markedDates={markedDates}
       />
 
       {/*Selected Date 
