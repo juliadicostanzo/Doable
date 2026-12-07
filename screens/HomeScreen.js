@@ -1,4 +1,4 @@
-import { ScrollView, Text, View, StyleSheet, TouchableOpacity } from 'react-native';
+import { ScrollView, Text, View, StyleSheet, TouchableOpacity, Image} from 'react-native';
 import { TaskSection } from '../components/TaskSection.js';
 import Ionicons from '@expo/vector-icons/Ionicons';
 import { useFonts } from 'expo-font';
@@ -81,26 +81,39 @@ export function HomeScreen({ navigation, tasks, lists, onToggleTaskComplete, onD
       
       {/* Logo */}
       <View style={styles.logoContainer}>
-        <Text style={styles.logo}>Doable</Text>
-      </View>
-
-      {/* Today's Date */}
-      <View style={styles.dateContainer}>
-        <Text style={styles.dateText}>{todayDateString}</Text>
+        <Image
+          source={require('../assets/Doable_logo.png')}
+          style={styles.logoImage}
+          resizeMode="contain"
+        />
       </View>
 
       {/* Today's Progress Section */}
       <View style={styles.progressContainer}>
-        <Text style={styles.sectionTitle}> Today's Progress</Text>
-
+        <View style={styles.progressHeader}>
+          <Text style={styles.sectionTitle}> Today's Progress</Text>
+          {/* Today's Date */}
+          <View style={styles.dateContainer}>
+           <Text style={styles.dateText}>{todayDateString}</Text>
+          </View>
+        </View>
+        
         <View style={styles.progressBarBackground}>
-          <View style={{backgroundColor: '#2d68e9', height: '100%', width: completedTaskPercent}} />
+          <View 
+            style={{
+              backgroundColor: '#2d68e9', 
+              height: '100%', 
+              width: completedTaskPercent
+            }}
+          />
         </View>
 
         {allTasksCount.length === 0 ? (
           <Text style={styles.progressText}>No tasks due today!</Text>
         ) : (
-          <Text style={styles.progressText}> {todayCompletedTasks.length} of {allTasksCount} tasks complete </Text>
+          <Text style={styles.progressText}> 
+            {todayCompletedTasks.length} of {allTasksCount} tasks complete 
+          </Text>
         )}
       </View>  
       {/* Progress Section End */}
@@ -166,31 +179,9 @@ const styles = StyleSheet.create({
     marginTop: 10,
   },
 
-  logo: {
-    fontSize: 50,
-    //fontFamily: 'sacramento',
-    fontFamily: 'Nunito_800ExtraBold',
-    //fontWeight: 'bold',
-    color: '#2d68e9',
-    letterSpacing: -2,
-  },
-
-  // Date
-  dateContainer: {
-    alignItems: 'flex-end',
-    marginBottom: 15,   
-  },
-
-  dateText: {
-    fontSize: 22,
-    color: '#1e293b',
-  },
-
-  // Today's Progress, To Do's
-  sectionTitle: {
-    fontSize: 20,
-    fontWeight: 'bold',
-    marginBottom: 10,
+  logoImage: {
+    width: 230,
+    height: 70,
   },
 
   //Progress
@@ -199,6 +190,22 @@ const styles = StyleSheet.create({
     borderRadius: 15,
     padding: 15,
     marginBottom: 25,
+  },
+
+  progressHeader: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    alignItems: 'center',
+    marginBottom: 0,
+  },
+
+  // Date
+  dateText: {
+    fontSize: 16,
+    color: '#1e293b',
+  },
+  dateContainer: {
+    marginBottom: 10,
   },
 
   progressBarBackground: {
@@ -218,6 +225,13 @@ const styles = StyleSheet.create({
   progressText: {
     marginTop: 8,
     fontSize: 14,
+  },
+
+  // Today's Progress, To Do's
+  sectionTitle: {
+    fontSize: 20,
+    fontWeight: 'bold',
+    marginBottom: 10,
   },
 
   // Today's Tasks & View all container
