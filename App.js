@@ -21,11 +21,11 @@ export default function App() {
 
   // Hardcoded Tasks
   const [tasks, setTasks] = useState([
-    {id: "1", title: "Lab 7", list: "Mobile", dueDate: "12/2/26", time: "11:59 PM", location: "", notes: "", completed: false},
-    {id: "2", title: "Lab 8", list: "Mobile", dueDate: "12/3/26", time: "11:59 PM", location: "", notes: "", completed: false},
-    {id: "3", title: "User Testing Analysis", list: "Mobile", dueDate: "12/3/26", time: "12:00 PM", location: "", notes: "", completed: false},
+    {id: "1", title: "Lab 7", list: "Mobile", dueDate: "12/6/26", time: "11:59 PM", location: "", notes: "", completed: false},
+    {id: "2", title: "Lab 8", list: "Mobile", dueDate: "12/7/26", time: "11:59 PM", location: "", notes: "", completed: false},
+    {id: "3", title: "User Testing Analysis", list: "Mobile", dueDate: "12/7/26", time: "12:00 PM", location: "", notes: "", completed: false},
     {id: "4", title: "App Presentation", list: "Mobile", dueDate: "12/4/26", time: "11:59 PM", location: "", notes: "", completed: false},
-    {id: "5", title: "PS5", list: "Networks", dueDate: "12/2/26", time: "11:59 PM", location: "", notes: "", completed: false},
+    {id: "5", title: "PS5", list: "Networks", dueDate: "12/6/26", time: "11:59 PM", location: "", notes: "", completed: false},
     {id: "6", title: "PS6", list: "Networks", dueDate: "12/3/26", time: "11:00 AM", location: "", notes: "", completed: false},
     {id: "7", title: "PS7", list: "Networks", dueDate: "12/7/26", time: "11:59 PM", location: "", notes: "", completed: false},
     {id: "8", title: "PS8", list: "Networks", dueDate: "12/8/26", time: "11:59 PM", location: "", notes: "", completed: false},

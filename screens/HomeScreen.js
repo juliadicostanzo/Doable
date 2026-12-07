@@ -23,12 +23,10 @@ export function HomeScreen({ navigation, tasks, lists, onToggleTaskComplete, onD
   const currentDate = new Date();
 
   const todayDateString = currentDate.toLocaleDateString(undefined, {
-    weekday: 'long',
     year: 'numeric',
-    month: 'long',
+    month: 'short',
     day: 'numeric',
   });
-
   const todayDueDate =
     String(currentDate.getMonth() + 1)+ '/' +
     String(currentDate.getDate())+ '/' +
@@ -99,7 +97,7 @@ export function HomeScreen({ navigation, tasks, lists, onToggleTaskComplete, onD
           <View style={{backgroundColor: '#2d68e9', height: '100%', width: completedTaskPercent}} />
         </View>
 
-        {todayTasks.length === 0 ? (
+        {allTasksCount.length === 0 ? (
           <Text style={styles.progressText}>No tasks due today!</Text>
         ) : (
           <Text style={styles.progressText}> {todayCompletedTasks.length} of {allTasksCount} tasks complete </Text>
@@ -107,9 +105,9 @@ export function HomeScreen({ navigation, tasks, lists, onToggleTaskComplete, onD
       </View>  
       {/* Progress Section End */}
 
-      {/* Task Section Header */}
+      {/* Today's Tasks */}
       <View style={styles.sectionHeader}>
-        <Text style={styles.sectionTitle}> Today's Tasks </Text>
+        <Text style={styles.sectionTitle}> To do </Text>
         <TouchableOpacity style={styles.viewAllContainer} onPress={() => navigation.navigate('All Tasks')}>
           <Text style={styles.viewAllText}>View All</Text>
           <Ionicons name="chevron-forward-outline" size={18} color='black' />
@@ -119,7 +117,11 @@ export function HomeScreen({ navigation, tasks, lists, onToggleTaskComplete, onD
 
         {todayTasks.length === 0 ? (
           <View style={styles.taskContainer}>
-            <Text style={styles.noTasksText}> No tasks due today! </Text>
+            <Text style={styles.noTasksText}> 
+              {todayCompletedTasks.length > 0
+              ? 'All done for the day!'
+              : 'No tasks due today!'}
+            </Text>
           </View>
         ) : (
           <TaskSection
@@ -130,10 +132,25 @@ export function HomeScreen({ navigation, tasks, lists, onToggleTaskComplete, onD
             onDeleteTask={onDeleteTask}
           />
         )}
-        {/* Task Section End */}
-      
-      
+        {/* Task End */}
 
+        {/* Today's Completed Tasks */}
+        {todayCompletedTasks.length > 0 && (
+          <>
+            <Text style={styles.sectionTitle}>
+              Completed 
+            </Text>
+
+            <TaskSection
+              tasks={todayCompletedTasks}
+              lists={lists}
+              showDueDate={false}
+              onToggleTaskComplete={onToggleTaskComplete}
+              onDeleteTask={onDeleteTask}
+            />
+          </>
+        )}
+      
         {/* <StatusBar style="auto" /> */}
 
     </ScrollView>
@@ -160,6 +177,7 @@ const styles = StyleSheet.create({
 
   // Date
   dateContainer: {
+    alignItems: 'flex-end',
     marginBottom: 15,   
   },
 
