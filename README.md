@@ -32,11 +32,20 @@ cd Doable
 ### 2. Install dependencies:
 ```bash
 npm install
+npm install @react-navigation/native
 npm install @react-navigation/bottom-tabs
+npm install @react-navigation/native-stack
+npx expo install react-native-screens react-native-safe-area-context
 npm install @react-native-vector-icons/ionicons
+npm install react-native-calendars
+npm install react-native-element-dropdown
+npx expo install @react-native-community/datetimepicker
 npm install react-native-progress
-npm install react-native-chart-kit
 npx expo install react-native-svg
+npx expo install react-native-gesture-handler
+npx expo install react-native-reanimated react-native-worklets
+npx expo install firebase
+npx expo install @react-native-async-storage/async-storage
 ```
 
 ### 3. Configure Firebase
