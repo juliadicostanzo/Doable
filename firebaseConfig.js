@@ -8,7 +8,7 @@ import {
 import AsyncStorage from '@react-native-async-storage/async-storage';
 
 const firebaseConfig = {
-  apiKey: "AIzaSyDr_njOebhwKvQrVC1QjUZ22UmLCCq2s_w",
+  apiKey: process.env.EXPO_PUBLIC_FIREBASE_API_KEY,
   authDomain: "doable-7ce24.firebaseapp.com",
   projectId: "doable-7ce24",
   storageBucket: "doable-7ce24.firebasestorage.app",
