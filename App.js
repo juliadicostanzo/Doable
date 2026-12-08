@@ -1,4 +1,20 @@
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
+import { View, Text, ActivityIndicator, Alert } from 'react-native';
+import { db, auth } from './firebaseConfig.js';
+import { initializeUser } from './utils/initializeUser.js';
+import {
+  collection,
+  doc,
+  addDoc,
+  updateDoc,
+  deleteDoc,
+  onSnapshot,
+  writeBatch,
+  query,
+  where,
+  getDocs
+} from 'firebase/firestore';
+import { signInAnonymously, onAuthStateChanged } from 'firebase/auth';
 import { NavigationContainer } from '@react-navigation/native';
 import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';
 import { createNativeStackNavigator } from '@react-navigation/native-stack';
@@ -19,101 +35,243 @@ const Stack = createNativeStackNavigator();
 
 export default function App() {
 
-  // Hardcoded Tasks
-  const [tasks, setTasks] = useState([
-    {id: "1", title: "Lab 7", list: "Mobile", dueDate: "12/6/26", time: "11:59 PM", location: "", notes: "", completed: false},
-    {id: "2", title: "Lab 8", list: "Mobile", dueDate: "12/7/26", time: "11:59 PM", location: "", notes: "", completed: false},
-    {id: "3", title: "User Testing Analysis", list: "Mobile", dueDate: "12/7/26", time: "12:00 PM", location: "", notes: "", completed: false},
-    {id: "4", title: "App Presentation", list: "Mobile", dueDate: "12/4/26", time: "11:59 PM", location: "", notes: "", completed: false},
-    {id: "5", title: "PS5", list: "Networks", dueDate: "12/6/26", time: "11:59 PM", location: "", notes: "", completed: false},
-    {id: "6", title: "PS6", list: "Networks", dueDate: "12/3/26", time: "11:00 AM", location: "", notes: "", completed: false},
-    {id: "7", title: "PS7", list: "Networks", dueDate: "12/7/26", time: "11:59 PM", location: "", notes: "", completed: false},
-    {id: "8", title: "PS8", list: "Networks", dueDate: "12/8/26", time: "11:59 PM", location: "", notes: "", completed: false},
-    {id: "9", title: "App Presentation", list: "Internship", dueDate: "12/2/26", time: "11:00 AM", location: "", notes: "", completed: false},
-    {id: "10", title: "Team meeting", list: "Internship", dueDate: "12/3/26", time: "11:59 PM", location: "", notes: "", completed: false},
-    {id: "11", title: "Spint 4", list: "Internship", dueDate: "12/11/26", time: "11:59 PM", location: "", notes: "", completed: false},
-    {id: "12", title: "Review sprint 4", list: "Internship", dueDate: "12/12/26", time: "11:59 PM", location: "", notes: "", completed: false},
-  ]);
-  const [nextId, setNextId] = useState(13);
+  // Tasks
+  const [tasks, setTasks] = useState([ ]);
 
-  // Hardcoded Lists
-  const [lists, setLists] = useState([
-    { id: "1", name: "Mobile", color: "red" },
-    { id: "2", name: "Networks", color: "blue" },
-    { id: "3", name: "Internship", color: "green" }
-  ]);
+  // Lists
+  const [lists, setLists] = useState([]);
 
-  const [nextListId, setNextListId] = useState(4);
+  const [userId, setUserId] = useState(null);
 
-  // Function to addTask
-  const addTask = (newTask) => { // newTask = task object from addTaskScreen.js
-    const taskToAdd = { // Creates final version of task 
-      id: String(nextId), // Convert the nextId to a string
-      ...newTask, // Copies all other properties from newTask into taskToAdd
-      completed: false,
-    };
-    setTasks([...tasks, taskToAdd]); // Updates tasks array
-    setNextId(nextId + 1); // Increases ID counter
-  };
+  const [tasksLoaded, setTasksLoaded] = useState(false);
+  const [listsLoaded, setListsLoaded] = useState(false);
 
-  // Function to addList
-  const addList = (newList) => { // newList = task object from ListsScreen.js
-    const listToAdd = { // Creates final version of list 
-      id: String(nextListId), // Convert the nextListId to a string
-      ...newList // Copies all other properties from newList into listToAdd
-    };
-    setLists([...lists, listToAdd]); // Updates lists array
-    setNextListId(nextListId + 1); // Increases ID counter
-  };
+  const [error, setError] = useState(null);
+  // Authenticate the user
+  useEffect(() => {
+    const unsubscribe = onAuthStateChanged(auth, async user => {
+      try {
+        if (user) {
+          // Create starter data if this is a new user
+          await initializeUser(user.uid);
+          setUserId(user.uid);
+        } else {
+          setUserId(null);
+          // Automatically sign in anonymously
+          await signInAnonymously(auth);
+        }
+      } catch (error) {
+        console.error(error);
+        setError(error.message);
+      }
+    });
+    return unsubscribe;
+  }, []);
 
-  // Function to toggleTaskCompleted
-  const toggleTaskCompleted = (taskId) => { // taskId = task id of the task click
-    setTasks( // Updates tasks array
-      tasks.map((task) => // Loop through all tasks 
-        task.id === taskId // Check if the task id matches the taskId passed in
-          ? { ...task, completed: !task.completed} // If it matches, updates task object with completed set to true if false and visa versa
-          : task // If it doesn't match, return the task object unchanged
-      )
+  // Retrieve tasks and lists from Firebase
+  useEffect(() => {
+
+    if (!userId) {
+      return;
+    }
+
+    setTasksLoaded(false);
+    setListsLoaded(false);
+
+    // Reference to user's tasks collection
+    const tasksRef = collection(
+      db, 'users', userId, 'tasks'
     );
+
+    // Reference to user's lists collection
+    const listsRef = collection(
+      db, 'users', userId, 'lists'
+    );
+
+    // Listen for changes to tasks
+    const unsubscribeTasks = onSnapshot(
+      tasksRef,
+      snapshot => {
+        const firebaseTasks = snapshot.docs.map(document => ({
+          ...document.data(),
+          id: document.id
+        }));
+
+        setTasks(firebaseTasks);
+        setTasksLoaded(true);
+      },
+      error => {
+        console.error(error);
+        setError(error.message);
+      }
+    );
+
+    // Listen for changes to lists
+    const unsubscribeLists = onSnapshot(
+      listsRef,
+      snapshot => {
+        const firebaseLists = snapshot.docs.map(document => ({
+          ...document.data(),
+          id: document.id
+        }));
+        setLists(firebaseLists);
+        setListsLoaded(true);
+      },
+      error => {
+        console.error(error);
+        setError(error.message);
+      }
+    );
+
+    // Stop listening when the effect is cleaned up
+    return () => {
+      unsubscribeTasks();
+      unsubscribeLists();
+    };
+  }, [userId]);
+
+  
+  // Function to add a task
+  const addTask = async (newTask) => {
+    try {
+      const taskToAdd = {
+        title: newTask.title,
+        list: newTask.list,
+        dueDate: newTask.dueDate,
+        time: newTask.time,
+        location: newTask.location || '',
+        notes: newTask.notes || '',
+        completed: false
+      };
+      await addDoc(
+        collection(db, 'users', userId, 'tasks'),
+        taskToAdd
+      );
+    } catch (error) {
+      console.error(error);
+      Alert.alert('Error', 'Unable to add task.');
+    }
+  };
+
+  // Function to add a list
+  const addList = async (newList) => {
+    try {
+      await addDoc(
+        collection(db, 'users', userId, 'lists'),
+        {
+          name: newList.name,
+          color: newList.color
+        }
+      );
+    } catch (error) {
+      console.error(error);
+      Alert.alert('Error', 'Unable to add list.');
+    }
+  };
+
+  // Function to toggle task completion
+  const toggleTaskCompleted = async (taskId) => {
+    try {
+      // Find the task
+      const task = tasks.find(task => task.id === taskId);
+      if (task) {
+        const taskRef = doc(
+          db, 'users', userId, 'tasks', taskId
+        );
+        await updateDoc(taskRef, {
+          completed: !task.completed
+        });
+      }
+    } catch (error) {
+      console.error(error);
+      Alert.alert('Error', 'Unable to update task.');
+    }
   };
 
   // Function to delete a task
-  const deleteTask = (taskId) => {
-    setTasks(
-      tasks.filter(task => task.id !== taskId)
-    );
+  const deleteTask = async (taskId) => {
+    try {
+      const taskRef = doc(
+        db, 'users', userId, 'tasks', taskId
+      );
+      await deleteDoc(taskRef);
+    } catch (error) {
+      console.error(error);
+      Alert.alert('Error', 'Unable to delete task.');
+    }
   };
 
-  // Function to edit a List (not used yet)
-  const editList = (listId, oldName, updatedName, updatedColor) => {
-    // Update the list itself
-    setLists(
-      lists.map((list) =>
-        list.id === listId
-          ? { ...list, name: updatedName, color: updatedColor }
-          : list
-      )
-    );
-    // Update tasks that belonged to the old list name
-    setTasks(
-      tasks.map((task) =>
-        task.list === oldName
-          ? { ...task, list: updatedName }
-          : task
-      )
-    );
+  // Function to edit a list
+  const editList = async (
+    listId,
+    oldName,
+    updatedName,
+    updatedColor
+  ) => {
+    try {
+      const batch = writeBatch(db);
+      // Reference to the list
+      const listRef = doc(
+        db, 'users', userId, 'lists', listId
+      );
+      // Update the list
+      batch.update(listRef, {
+        name: updatedName,
+        color: updatedColor
+      });
+      // Find tasks belonging to the old list name
+      const tasksRef = collection(
+        db, 'users', userId, 'tasks'
+      );
+      const matchingTasks = query(
+        tasksRef,
+        where('list', '==', oldName)
+      );
+      const snapshot = await getDocs(matchingTasks);
+      // Update the list name for each matching task
+      snapshot.docs.forEach(taskDoc => {
+        batch.update(taskDoc.ref, {
+          list: updatedName
+        });
+      });
+      // Save all changes together
+      await batch.commit();
+    } catch (error) {
+      console.error(error);
+      Alert.alert('Error', 'Unable to edit list.');
+    }
   };
+
 
   // Function to delete a list
-  const deleteList = (listId, listName) => {
-    // Remove list
-    setLists(
-      lists.filter(list => list.id !== listId)
-    );
-    // Remove all tasks that belong to list
-    setTasks(
-      tasks.filter(task => task.list !== listName)
-    );
+  const deleteList = async (listId, listName) => {
+    try {
+      const batch = writeBatch(db);
+      // Reference to the list
+      const listRef = doc(
+        db, 'users', userId, 'lists', listId
+      );
+      // Delete the list
+      batch.delete(listRef);
+      // Find tasks belonging to the list
+      const tasksRef = collection(
+        db, 'users', userId, 'tasks'
+      );
+      const matchingTasks = query(
+        tasksRef,
+        where('list', '==', listName)
+      );
+      const snapshot = await getDocs(matchingTasks);
+      // Delete all associated tasks
+      snapshot.docs.forEach(taskDoc => {
+        batch.delete(taskDoc.ref);
+      });
+      // Save all deletions together
+      await batch.commit();
+    } catch (error) {
+      console.error(error);
+      Alert.alert('Error', 'Unable to delete list.');
+    }
   };
 
   function ListsNavigator() {
@@ -149,6 +307,52 @@ export default function App() {
     );
   }
 
+  // Display an error if Firebase cannot connect
+  if (error) {
+    return (
+      <View style={{
+        flex: 1,
+        justifyContent: 'center',
+        alignItems: 'center',
+        padding: 20
+      }}>
+        <Text>Unable to load Doable.</Text>
+        <Text>{error}</Text>
+      </View>
+    );
+  }
+
+  // Wait until Firebase data is loaded
+  if (!userId || !tasksLoaded || !listsLoaded) {
+    return (
+      <View style={{
+        flex: 1,
+        justifyContent: 'center',
+        alignItems: 'center',
+        backgroundColor: 'white'
+      }}>
+
+        <Text style={{
+          fontSize: 40,
+          fontWeight: 'bold',
+          color: '#2d68e9',
+          marginBottom: 20
+        }}>
+          Doable
+        </Text>
+
+        <ActivityIndicator
+          size="large"
+          color="#2d68e9"
+        />
+
+        <Text style={{ marginTop: 15 }}>
+          Loading your tasks...
+        </Text>
+
+      </View>
+    );
+  }
   return (
     <GestureHandlerRootView style={{ flex: 1 }}>
     <NavigationContainer>
